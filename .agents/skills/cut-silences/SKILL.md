@@ -75,6 +75,14 @@ The JSON summary printed to stdout includes `removed`, `removedPct`, range count
 
 ## Tuning notes
 
+- **Left Brain Coder reels:** match the format. Card reels keep pauses between
+  phrases under about 0.2 s (playbook). Whiteboard explainers (iPad notes on top,
+  speaker below) keep his natural pauses, measured at 0.16–0.62 s in his own
+  13B reel. Dead air and retakes go either way; see `edit-video`.
+- **whisper.cpp transcripts:** word end times swallow the following pause, so
+  this script finds no gaps. Trim word bounds to `silencedetect` first, or cut by
+  islands.
+
 - Talking-head YouTube default (`--gap 0.55`) removes roughly 15-20% of a typical raw take as pure silence. Lower `--gap` for a punchier, faster cut; raise it to preserve more natural breathing room.
 - If a cut feels too aggressive at sentence boundaries, raise the sentence-break breath, or raise `--gap`.
 

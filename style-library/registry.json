@@ -1,7 +1,7 @@
 {
   "generated_by": "scripts/style-library/build-registry.mjs",
-  "styleCount": 3,
-  "cardCount": 409,
+  "styleCount": 4,
+  "cardCount": 419,
   "tiers": [
     "tier1",
     "tier2",
@@ -8674,6 +8674,232 @@
           "preview": {
             "mp4": "03-graphite-glass/preview/graphite-glass.custom.caption.pill.mp4",
             "poster": "03-graphite-glass/preview/graphite-glass.custom.caption.pill.png"
+          }
+        }
+      ]
+    },
+    {
+      "id": "creator-kit",
+      "number": "04",
+      "name": "Creator Kit",
+      "status": "draft",
+      "folder": "04-creator-kit",
+      "inspiration": "Talking-head technique recipes adapted from OpenMotion's library skills (Apache-2.0): caption styling, bilingual captions, highlighter notes, whiteboard marker, red-pen archive, step-by-step tutorial, before/after, corner frames, push-in type, smooth wipes. Built as working HyperFrames cards for this kit.",
+      "palette": {
+        "paper": "#F4F1EA",
+        "ink": "#23232A",
+        "accent": "#2F6BFF",
+        "warn": "#E5484D",
+        "ok": "#18B26B",
+        "highlight": "rgba(255,225,77,.85)",
+        "notes": "One job per color: blue = ideas/active, red = the 'but'/mistake/correction (once per card), green = after/done, yellow = highlight or active caption word only."
+      },
+      "fonts": {
+        "display": "Archivo Black",
+        "body": "Inter",
+        "condensed": "Oswald",
+        "round": "Poppins (Latin + Devanagari)",
+        "serif": "Playfair Display",
+        "hand": "Caveat",
+        "mono": "Space Mono",
+        "notes": "All but Caveat are embedded by the HyperFrames compiler. Hand font only for written-on marks (whiteboard, red pen)."
+      },
+      "cardCount": 10,
+      "cards": [
+        {
+          "id": "creator-kit.custom.caption.words",
+          "style": "creator-kit",
+          "tier": "custom",
+          "purpose": "caption",
+          "file": "04-creator-kit/cards/custom/caption-words.html",
+          "slots": [
+            "words"
+          ],
+          "duration": {
+            "min": 2,
+            "max": 600
+          },
+          "preview": {
+            "mp4": "04-creator-kit/preview/creator-kit.custom.caption.words.mp4",
+            "poster": "04-creator-kit/preview/creator-kit.custom.caption.words.png"
+          }
+        },
+        {
+          "id": "creator-kit.custom.caption.bilingual",
+          "style": "creator-kit",
+          "tier": "custom",
+          "purpose": "caption",
+          "file": "04-creator-kit/cards/custom/caption-bilingual.html",
+          "slots": [
+            "pairs"
+          ],
+          "duration": {
+            "min": 2,
+            "max": 600
+          },
+          "preview": {
+            "mp4": "04-creator-kit/preview/creator-kit.custom.caption.bilingual.mp4",
+            "poster": "04-creator-kit/preview/creator-kit.custom.caption.bilingual.png"
+          }
+        },
+        {
+          "id": "creator-kit.t2.label.highlighter",
+          "style": "creator-kit",
+          "tier": "tier2",
+          "purpose": "label",
+          "file": "04-creator-kit/cards/tier2/t2-label-highlighter.html",
+          "slots": [
+            "source",
+            "before",
+            "key",
+            "after"
+          ],
+          "duration": {
+            "min": 5,
+            "max": 10
+          },
+          "preview": {
+            "mp4": "04-creator-kit/preview/creator-kit.t2.label.highlighter.mp4",
+            "poster": "04-creator-kit/preview/creator-kit.t2.label.highlighter.png"
+          }
+        },
+        {
+          "id": "creator-kit.t2.list.steps",
+          "style": "creator-kit",
+          "tier": "tier2",
+          "purpose": "list",
+          "file": "04-creator-kit/cards/tier2/t2-list-steps.html",
+          "slots": [
+            "steps",
+            "done"
+          ],
+          "duration": {
+            "min": 6,
+            "max": 40
+          },
+          "preview": {
+            "mp4": "04-creator-kit/preview/creator-kit.t2.list.steps.mp4",
+            "poster": "04-creator-kit/preview/creator-kit.t2.list.steps.png"
+          }
+        },
+        {
+          "id": "creator-kit.t2.label.brackets",
+          "style": "creator-kit",
+          "tier": "tier2",
+          "purpose": "label",
+          "file": "04-creator-kit/cards/tier2/t2-label-brackets.html",
+          "slots": [
+            "targets"
+          ],
+          "duration": {
+            "min": 3,
+            "max": 20
+          },
+          "preview": {
+            "mp4": "04-creator-kit/preview/creator-kit.t2.label.brackets.mp4",
+            "poster": "04-creator-kit/preview/creator-kit.t2.label.brackets.png"
+          }
+        },
+        {
+          "id": "creator-kit.t1.overview.whiteboard",
+          "style": "creator-kit",
+          "tier": "tier1",
+          "purpose": "overview",
+          "file": "04-creator-kit/cards/tier1/t1-overview-whiteboard.html",
+          "slots": [
+            "title",
+            "ideas",
+            "links"
+          ],
+          "duration": {
+            "min": 6,
+            "max": 25
+          },
+          "preview": {
+            "mp4": "04-creator-kit/preview/creator-kit.t1.overview.whiteboard.mp4",
+            "poster": "04-creator-kit/preview/creator-kit.t1.overview.whiteboard.png"
+          }
+        },
+        {
+          "id": "creator-kit.t1.quote.redpen",
+          "style": "creator-kit",
+          "tier": "tier1",
+          "purpose": "quote",
+          "file": "04-creator-kit/cards/tier1/t1-quote-redpen.html",
+          "slots": [
+            "source",
+            "before",
+            "claim",
+            "after",
+            "correction",
+            "note"
+          ],
+          "duration": {
+            "min": 5,
+            "max": 10
+          },
+          "preview": {
+            "mp4": "04-creator-kit/preview/creator-kit.t1.quote.redpen.mp4",
+            "poster": "04-creator-kit/preview/creator-kit.t1.quote.redpen.png"
+          }
+        },
+        {
+          "id": "creator-kit.t1.thesis.pushin",
+          "style": "creator-kit",
+          "tier": "tier1",
+          "purpose": "thesis",
+          "file": "04-creator-kit/cards/tier1/t1-thesis-pushin.html",
+          "slots": [
+            "layers",
+            "end"
+          ],
+          "duration": {
+            "min": 5,
+            "max": 12
+          },
+          "preview": {
+            "mp4": "04-creator-kit/preview/creator-kit.t1.thesis.pushin.mp4",
+            "poster": "04-creator-kit/preview/creator-kit.t1.thesis.pushin.png"
+          }
+        },
+        {
+          "id": "creator-kit.custom.compare.before-after",
+          "style": "creator-kit",
+          "tier": "custom",
+          "purpose": "compare",
+          "file": "04-creator-kit/cards/custom/compare-before-after.html",
+          "slots": [
+            "before",
+            "after",
+            "before-label",
+            "after-label",
+            "result"
+          ],
+          "duration": {
+            "min": 4,
+            "max": 8
+          },
+          "preview": {
+            "mp4": "04-creator-kit/preview/creator-kit.custom.compare.before-after.mp4",
+            "poster": "04-creator-kit/preview/creator-kit.custom.compare.before-after.png"
+          }
+        },
+        {
+          "id": "creator-kit.custom.transition.wipe",
+          "style": "creator-kit",
+          "tier": "custom",
+          "purpose": "transition",
+          "file": "04-creator-kit/cards/custom/transition-wipe.html",
+          "slots": [
+            "title"
+          ],
+          "duration": {
+            "min": 1.2,
+            "max": 2.4
+          },
+          "preview": {
+            "mp4": "04-creator-kit/preview/creator-kit.custom.transition.wipe.mp4",
+            "poster": "04-creator-kit/preview/creator-kit.custom.transition.wipe.png"
           }
         }
       ]

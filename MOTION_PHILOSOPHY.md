@@ -340,6 +340,50 @@ Key must match `data-composition-id` exactly.
 - ❌ **Shipping without viewing frames.** Lint passing ≠ design working. **VIEW THE FRAMES.**
 - ❌ **Decorative grain or vignette.** Not decoration — unifying *texture*. Every scene, every time.
 
+### 5.1 AI tells in video (fix before review)
+
+Adapted from OpenMotion / Open Design craft guides (Apache-2.0; originally after
+refero_skill, MIT), narrowed to video. For directing judgement, see
+`.claude/skills/motion-director/`.
+
+- ❌ **Default AI palette:** Tailwind indigo/violet accents (`#6366f1`, `#4f46e5`,
+  `#8b5cf6`, `#7c3aed`, `#a855f7`) or two-stop "trust" gradients (purple→blue,
+  blue→cyan) on a takeover. Use the style's `--accent`; a flat surface with
+  intentional type beats a gradient.
+- ❌ **Emoji as icons** (✨🚀🎯⚡🔥💡) in titles, lists, or cards. Use monoline SVG in
+  `currentColor`, or no icon.
+- ❌ **Invented metrics** ("10× faster", "99.9%") and **filler copy** ("feature one",
+  lorem ipsum). Use a real, cited number or a labelled placeholder.
+- ❌ **Every beat the same template:** identical entrance, hold, exit, and layout,
+  card after card. Vary the unit of expression by content (`motion-director`
+  references/review.md → "PPT feel").
+- ❌ **Graphics that restate the sentence** the speaker is saying right now. A beat
+  must add a relationship, contrast, or memory the voice cannot.
+- ❌ **Accent everywhere.** At most ~2 visible accent uses per frame.
+- ✅ **Soul rule:** ~80% proven patterns, ~20% one distinctive choice (a type move,
+  one color decision, one memorable micro-moment, one detail only someone who
+  knows the subject would add). If a stranger can tell whose video it is from one
+  frame, it has soul.
+
+### 5.2 Motion discipline for teaching
+
+- **Animation does not teach better than a good still** (Tversky, Morrison &
+  Bétrancourt 2002, IJHCS 57: when controls are equalized, animation does not beat
+  static for explaining complex systems). Animate to **reorient** in space, time,
+  or state (a camera move, a container opening, progress, a before→after), not to
+  decorate or signal "premium". Educational speech gets room to breathe; a held,
+  readable diagram is often the right answer.
+- **Durations:** confirmations ~150 ms, entrances 200–500 ms, scene transitions
+  300–600 ms; anything longer must be a deliberate staged move.
+- **Curves vs physics:** opacity and color on curves; position, scale, and rotation
+  can carry a little spring or overshoot when the object should feel physical.
+- **Flashes:** never more than 3 flashes in any one second (WCAG 2.3.1). Whip
+  flashes and strobe accents in sizzle pacing must respect this.
+- **Loops:** ambient loops (shimmer, drifting backgrounds, pulsing badges) are
+  one-shot or short; never loop decoration under a teaching passage for long.
+- **Never motion-only meaning:** a state change also shows in a static cue (color,
+  position, label) so it reads on a paused frame and in a thumbnail.
+
 ---
 
 ## 6 · TL;DR

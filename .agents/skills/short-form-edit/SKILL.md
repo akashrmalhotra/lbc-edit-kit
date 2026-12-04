@@ -147,9 +147,19 @@ a distinct opening-hook gate in the verification report.
 - Use an object callback: the unfinished model planted in the hook should resolve
   at the payoff. Show relationships and transformations, not just successive
   title cards. A viewer watching muted should still follow the central idea.
-- Keep text within a phone-safe region. For 1080x1920, start with x=90..930,
-  y=200..1600, reserving the right edge and bottom for social UI. Adjust captions
-  to actual face position in every layout. Use short phrase groups and exact
+- Keep text within the Instagram Reels safe area, measured from Akash's overlay.
+  For 1080x1920 the IG UI covers:
+  - the top 0..117 (Reels header), but the status bar and header hide more on
+    taller phones, so keep headlines and graphics at y >= 250;
+  - the sides x<50 and x>1030 (cropped on taller phones);
+  - the right rail x>=887 for y>=1093;
+  - the bottom y>=1575 (description).
+  Keep captions, headlines, CTAs, and faces at x 50..1030 and y 250..1575, and
+  left of x 887 below y 1093. Place captions around y 1380..1520, left-weighted
+  or centred within x 50..887. Run `node scripts/safe-zone-check.mjs <render>`
+  with `IG_SAFE_OVERLAY` set and inspect the sheet before delivery. Exit code 2
+  means text-like content sits between y 117 and 250; move it down. Adjust
+  captions to the actual face position in every layout. Use short phrase groups and exact
   word onsets; keyword emphasis must preserve the speaker's wording.
 
 For a minimal, Apple-style brief, read

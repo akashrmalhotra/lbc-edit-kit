@@ -21,7 +21,7 @@ function loadKey() {
   for (let i = 0; i < 8; i++, dir = dirname(dir)) {
     const f = join(dir, '.env');
     if (existsSync(f)) {
-      const m = readFileSync(f, 'utf8').match(/^\s*KIE_API_KEY\s*=\s*"?([^"\r\n]+)"?/m);
+      const m = readFileSync(f, 'utf8').match(/^[ \t]*KIE_API_KEY[ \t]*=[ \t]*"?([^"\r\n]+)"?/m);
       if (m) return m[1].trim();
     }
   }

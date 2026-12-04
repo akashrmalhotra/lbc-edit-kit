@@ -135,7 +135,8 @@ before publishing. [Short-form walkthrough and validation commands](docs/SHORT-F
 > proposed mistake cuts, and use Graphite Glass cards. Produce a reviewed draft.
 
 Codex: `$edit-video`. Claude Code: `/edit-video`. For a single operation use
-`cut-silences`, `cut-mistakes`, `video-storytelling`, or `style-library`.
+`cut-silences`, `cut-mistakes`, `video-storytelling`, `motion-director`,
+`recreate-reference`, or `style-library`.
 See the [step-by-step workflow](docs/WORKFLOW.md), [prompt recipes](docs/PROMPTS.md),
 and [storytelling workbook](docs/STORYTELLING-WORKBOOK.md).
 

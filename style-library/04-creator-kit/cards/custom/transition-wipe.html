@@ -1,0 +1,56 @@
+<!doctype html>
+<!--
+  Creator Kit · custom · transition.wipe
+  A flat panel with a rounded leading edge crosses the frame (strong ease-in-out),
+  carrying an optional 1-3 word section title that lags slightly inside the panel,
+  holds briefly while the frame is covered, then exits the far side. Place it on a
+  track above both shots, centered on the cut. Alternate directions between uses.
+  Slots: title (text, max 24; empty for a clean wipe), direction (left | right | up).
+  Covered window: from ~0.55 s to ~(duration - 0.55) s; put the cut inside it.
+-->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../../tokens.css" />
+    <style>
+      html, body { margin: 0; background: transparent; }
+      #transition-wipe { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: transparent; }
+      #transition-wipe .panel { position: absolute; inset: 0; overflow: hidden; background: var(--accent); border-radius: 0; }
+      #transition-wipe .title { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); white-space: nowrap; color: var(--paper); font-family: var(--font-condensed); font-weight: 700; font-size: 200px; text-transform: uppercase; letter-spacing: 0.01em; }
+    </style>
+  </head>
+  <body>
+    <div id="transition-wipe" data-composition-id="transition-wipe" data-start="0" data-duration="1.8" data-width="1920" data-height="1080"
+      data-direction="right">
+      <div class="panel"><div class="title" data-slot="title">Part two</div></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script>
+      window.__timelines = window.__timelines || {};
+      (function () {
+        const root = document.getElementById("transition-wipe");
+        const end = Number(root.dataset.duration);
+        const dir = root.dataset.direction || "right";
+        const panel = root.querySelector(".panel"), title = root.querySelector(".title");
+        const IN = 0.55, OUT = 0.55, R = "120px";
+        // Leading edge is rounded: the side facing the direction of travel.
+        const radius = { right: `0 ${R} ${R} 0`, left: `${R} 0 0 ${R}`, up: `${R} ${R} 0 0` }[dir];
+        const trailing = { right: `${R} 0 0 ${R}`, left: `0 ${R} ${R} 0`, up: `0 0 ${R} ${R}` }[dir];
+        const axis = dir === "up" ? "yPercent" : "xPercent";
+        const sign = dir === "left" || dir === "up" ? -1 : 1;
+        const tl = gsap.timeline({ paused: true });
+        gsap.set(panel, { [axis]: -110 * sign, borderRadius: radius });
+        gsap.set(title, { opacity: 0 });
+        tl.to(panel, { [axis]: 0, duration: IN, ease: "power3.inOut" }, 0)
+          .set(panel, { borderRadius: 0 }, IN)
+          .fromTo(title, { opacity: 1, [axis === "xPercent" ? "x" : "y"]: -260 * sign }, { [axis === "xPercent" ? "x" : "y"]: 0, duration: IN + 0.1, ease: "power3.out", immediateRender: false }, 0)
+          .set(panel, { borderRadius: trailing }, end - OUT)
+          .to(panel, { [axis]: 110 * sign, duration: OUT, ease: "power3.inOut" }, end - OUT)
+          .to(title, { [axis === "xPercent" ? "x" : "y"]: 260 * sign, duration: OUT, ease: "power3.in" }, end - OUT)
+          .set({}, {}, end);
+        window.__timelines["transition-wipe"] = tl;
+      })();
+    </script>
+  </body>
+</html>

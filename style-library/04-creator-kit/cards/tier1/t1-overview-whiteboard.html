@@ -1,0 +1,112 @@
+<!doctype html>
+<!--
+  Creator Kit · tier1 · overview.whiteboard
+  A whiteboard where ideas accumulate. Each keyword is written left to right in a
+  hand font; an arrow is drawn only when the speaker links two ideas, and it
+  finishes before the second idea appears. Earlier ideas dim while a new one is
+  written, then the whole board comes back for the final hold. Use the warn tone
+  once per board, for the "but" or the mistake. Max 6 ideas.
+  Slots: title (text, max 40), ideas (list of {t, text, x, y, tone?} in data-ideas;
+  x/y = center in px on the 1920x1080 board; tone = "warn" for the contrast),
+  links (list of {t, from, to} in data-links on the <svg>; from/to = idea indexes).
+-->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../../tokens.css" />
+    <style>
+      html, body { margin: 0; background: var(--board); }
+      #t1-overview-whiteboard {
+        position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden;
+        background-color: var(--board);
+        background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+        background-size: 60px 60px; color: var(--accent); -webkit-font-smoothing: antialiased;
+      }
+      #t1-overview-whiteboard .title { position: absolute; left: var(--safe-x); top: 56px; font-family: var(--font-body); font-weight: 800; font-size: 30px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); }
+      #t1-overview-whiteboard .idea { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; font-family: var(--font-hand); font-weight: 700; font-size: 92px; line-height: 1; }
+      #t1-overview-whiteboard .idea .ink { display: inline-block; clip-path: inset(-20% 100% -20% 0); }
+      #t1-overview-whiteboard .idea u { position: absolute; left: 4%; right: 4%; bottom: -10px; height: 6px; border-radius: 3px; background: currentColor; opacity: .85; transform-origin: 0 50%; transform: scaleX(0); }
+      #t1-overview-whiteboard .idea.warn { color: var(--warn); }
+      #t1-overview-whiteboard svg { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: visible; }
+      #t1-overview-whiteboard .arrow { fill: none; stroke: var(--ink); stroke-width: var(--stroke); stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </head>
+  <body>
+    <div id="t1-overview-whiteboard" data-slot="ideas" data-composition-id="t1-overview-whiteboard" data-start="0" data-duration="9" data-width="1920" data-height="1080"
+      data-ideas='[{"t":0.5,"text":"Prompt","x":420,"y":420},{"t":1.9,"text":"Context","x":1000,"y":330},{"t":3.4,"text":"Examples","x":1000,"y":690},{"t":5.0,"text":"Better output","x":1530,"y":510},{"t":6.4,"text":"not a bigger model","x":1440,"y":800,"tone":"warn"}]'>
+      <div class="title" data-slot="title">What actually improves results</div>
+      <svg viewBox="0 0 1920 1080" data-slot="links" data-links='[{"t":1.4,"from":0,"to":1},{"t":2.9,"from":0,"to":2},{"t":4.4,"from":1,"to":3},{"t":4.6,"from":2,"to":3}]'></svg>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script>
+      window.__timelines = window.__timelines || {};
+      (function () {
+        const root = document.getElementById("t1-overview-whiteboard");
+        const ideas = JSON.parse(root.dataset.ideas);
+        const links = JSON.parse(root.querySelector("svg").dataset.links || "[]");
+        const end = Number(root.dataset.duration);
+        const svg = root.querySelector("svg");
+        const NS = "http://www.w3.org/2000/svg";
+        const tl = gsap.timeline({ paused: true });
+        tl.from(root.querySelector(".title"), { autoAlpha: 0, y: -10, duration: 0.4, ease: "power2.out" }, 0.1);
+
+        // deterministic wobble so strokes look hand-drawn
+        const wob = (i, k) => Math.sin(i * 12.9898 + k * 78.233) * 18;
+
+        const els = ideas.map((d, i) => {
+          const el = document.createElement("div");
+          el.className = "idea" + (d.tone === "warn" ? " warn" : "");
+          el.style.left = d.x + "px"; el.style.top = d.y + "px";
+          el.innerHTML = '<span class="ink"></span><u></u>';
+          el.querySelector(".ink").textContent = d.text;
+          root.appendChild(el);
+          const write = Math.min(0.9, 0.25 + d.text.length * 0.045);
+          tl.to(el.querySelector(".ink"), { clipPath: "inset(-20% -12% -20% 0)", duration: write, ease: "none" }, d.t);
+          if (d.tone === "warn") tl.to(el.querySelector("u"), { scaleX: 1, duration: 0.3, ease: "power1.inOut" }, d.t + write);
+          // dim everything already on the board while this idea is written
+          const before = ideas.slice(0, i).map((_, j) => j);
+          return { el, before, write };
+        });
+        els.forEach((e, i) => {
+          if (!e.before.length) return;
+          const t = ideas[i].t;
+          tl.to(e.before.map((j) => els[j].el), { opacity: 0.4, duration: 0.25 }, t - 0.1)
+            .to(e.before.map((j) => els[j].el), { opacity: 1, duration: 0.3 }, t + e.write + 0.2);
+        });
+
+        links.forEach((l, i) => {
+          const a = ideas[l.from], b = ideas[l.to];
+          const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
+          const ux = dx / len, uy = dy / len;
+          // Caveat at 92px averages ~0.42em per glyph; stop arrows at that box's edge.
+          const edge = (d) => {
+            const hw = d.text.length * 19 + 28, hh = 64;
+            return 1 / Math.max(Math.abs(ux) / hw, Math.abs(uy) / hh);
+          };
+          const ea = edge(a), eb = edge(b);
+          const x1 = a.x + ux * ea, y1 = a.y + uy * ea;
+          const x2 = b.x - ux * eb, y2 = b.y - uy * eb;
+          const mx = (x1 + x2) / 2 - uy * 40 + wob(i, 1), my = (y1 + y2) / 2 + ux * 40 + wob(i, 2);
+          const ang = Math.atan2(y2 - my, x2 - mx);
+          const h1x = x2 - 30 * Math.cos(ang - 0.45), h1y = y2 - 30 * Math.sin(ang - 0.45);
+          const h2x = x2 - 30 * Math.cos(ang + 0.45), h2y = y2 - 30 * Math.sin(ang + 0.45);
+          const shaft = document.createElementNS(NS, "path");
+          shaft.setAttribute("class", "arrow");
+          shaft.setAttribute("d", `M${x1},${y1} Q${mx},${my} ${x2},${y2}`);
+          shaft.setAttribute("pathLength", "1");
+          const head = document.createElementNS(NS, "path");
+          head.setAttribute("class", "arrow");
+          head.setAttribute("d", `M${h1x},${h1y} L${x2},${y2} L${h2x},${h2y}`);
+          head.setAttribute("pathLength", "1");
+          svg.append(shaft, head);
+          gsap.set([shaft, head], { strokeDasharray: "1 2", strokeDashoffset: 1 });
+          tl.to(shaft, { strokeDashoffset: 0, duration: 0.42, ease: "power1.inOut" }, l.t)
+            .to(head, { strokeDashoffset: 0, duration: 0.14, ease: "none" }, l.t + 0.42);
+        });
+        tl.set({}, {}, end);
+        window.__timelines["t1-overview-whiteboard"] = tl;
+      })();
+    </script>
+  </body>
+</html>

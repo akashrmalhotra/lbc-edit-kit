@@ -44,6 +44,34 @@ Follow the [plan schema](../.claude/skills/short-form-edit/references/plan-schem
 Use the [reference worksheet](../.claude/skills/short-form-edit/references/reference-analysis.md)
 when analyzing a supplied reference video.
 
+### Instagram safe zones
+
+Before any reel draft goes out, check the render against the Reels UI:
+
+```sh
+IG_SAFE_OVERLAY=/path/to/IG-Reels-Overlay-1080x1920.png \
+  node scripts/safe-zone-check.mjs video-projects/my-reel/renders/draft.mp4
+```
+
+This composites the overlay onto 12 frames (or the frames you list with
+`--at 2,10,30`) and writes a contact sheet. Without an overlay, it draws the
+measured zones as boxes:
+- the top 0-117 px (overlay header), with an amber line at y 250;
+- the side strips x<50 and x>1030;
+- the right action rail x>=887 below y 1093;
+- the description area y>=1575.
+
+Captions, headlines, CTAs, and faces stay out of all of them. Keep the overlay
+file outside the repository.
+
+The 117 px header line is not enough on taller phones. The status bar and Reels
+header together hide more, and a reel with headlines at y 140-160 was cut off
+after posting. Keep top text and graphics at y 250 or lower. The script
+measures text-like edges in x 50..1030, y 117..250. When a frame is above the
+limit, it lists that frame and exits with code 2. Busy footage can trigger a
+false positive, so confirm on the sheet. Override with `--top-margin` and
+`--edge-limit`.
+
 Try the synthetic fixture without a recording or API key:
 
 ```sh

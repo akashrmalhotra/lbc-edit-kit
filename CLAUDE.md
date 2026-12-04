@@ -29,6 +29,8 @@ For one stage, load the matching local skill:
 | Retakes, false starts, or stutters | `cut-mistakes` |
 | Face-tracked video effects baked into footage (behind the head) | `effects` |
 | Narrative arc, persistent world, and visual callbacks | `video-storytelling` |
+| Directing motion, timing, sound; action scripts; creative review | `motion-director` |
+| Rebuild a reference video's motion and timing as an editable edit | `recreate-reference` |
 | Overlay beats, paper takeovers, and glass cards | `hyperframes-video-beats` |
 | Select or extend styles and templates | `style-library` |
 | HTML compositions and media timing | `hyperframes` |

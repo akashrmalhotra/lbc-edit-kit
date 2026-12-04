@@ -1,0 +1,76 @@
+<!doctype html>
+<!--
+  Creator Kit · tier2 · label.brackets
+  Four L-shaped corner brackets that point at one thing at a time on a screen
+  recording or the speaker's frame. They fly in from the screen corners to the first
+  target, then the same four brackets move to each next target instead of cutting;
+  the mono label swaps halfway through the move. Transparent overlay.
+  Slots: targets (list of {t, x, y, w, h, label} in data-targets; px on 1920x1080;
+  t = when the speaker refers to that thing; label max 24 chars).
+-->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../../tokens.css" />
+    <style>
+      html, body { margin: 0; background: transparent; }
+      #t2-label-brackets { position: absolute; inset: 0; width: 1920px; height: 1080px; background: transparent; -webkit-font-smoothing: antialiased; }
+      #t2-label-brackets .c { position: absolute; width: 46px; height: 46px; border: 0 solid var(--accent); filter: drop-shadow(0 2px 6px rgba(0,0,0,.35)); }
+      #t2-label-brackets .tl { border-top-width: 5px; border-left-width: 5px; }
+      #t2-label-brackets .tr { border-top-width: 5px; border-right-width: 5px; }
+      #t2-label-brackets .bl { border-bottom-width: 5px; border-left-width: 5px; }
+      #t2-label-brackets .br { border-bottom-width: 5px; border-right-width: 5px; }
+      #t2-label-brackets .label { position: absolute; padding: 6px 12px; background: var(--accent); color: #fff; font-family: var(--font-mono); font-weight: 700; font-size: 22px; letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; }
+    </style>
+  </head>
+  <body>
+    <div id="t2-label-brackets" data-composition-id="t2-label-brackets" data-start="0" data-duration="7" data-width="1920" data-height="1080"
+      data-slot="targets"
+      data-targets='[{"t":0.3,"x":140,"y":180,"w":700,"h":420,"label":"Transcript"},{"t":2.6,"x":980,"y":220,"w":760,"h":300,"label":"Cut list"},{"t":4.6,"x":1080,"y":600,"w":520,"h":300,"label":"Render"}]'>
+      <div class="c tl"></div><div class="c tr"></div><div class="c bl"></div><div class="c br"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script>
+      window.__timelines = window.__timelines || {};
+      (function () {
+        const root = document.getElementById("t2-label-brackets");
+        const targets = JSON.parse(root.dataset.targets);
+        const end = Number(root.dataset.duration);
+        const C = 46, OFF = 10; // corner size, gap outside the target
+        const corners = ["tl", "tr", "bl", "br"].map((k) => root.querySelector("." + k));
+        const labels = targets.map((t) => {
+          const el = document.createElement("div");
+          el.className = "label"; el.textContent = t.label;
+          root.appendChild(el);
+          gsap.set(el, { x: t.x - OFF, y: t.y - OFF - 44, opacity: 0 });
+          return el;
+        });
+        const pos = (t) => [
+          { x: t.x - OFF, y: t.y - OFF },
+          { x: t.x + t.w + OFF - C, y: t.y - OFF },
+          { x: t.x - OFF, y: t.y + t.h + OFF - C },
+          { x: t.x + t.w + OFF - C, y: t.y + t.h + OFF - C },
+        ];
+        const screen = [{ x: 0, y: 0 }, { x: 1920 - C, y: 0 }, { x: 0, y: 1080 - C }, { x: 1920 - C, y: 1080 - C }];
+        const tl = gsap.timeline({ paused: true });
+        corners.forEach((el, i) => gsap.set(el, { x: screen[i].x, y: screen[i].y, opacity: 0 }));
+
+        targets.forEach((t, ti) => {
+          const p = pos(t);
+          const dur = ti === 0 ? 0.7 : 0.6;
+          corners.forEach((el, i) => {
+            if (ti === 0) tl.set(el, { opacity: 1 }, t.t + i * 0.03);
+            tl.to(el, { x: p[i].x, y: p[i].y, duration: dur, ease: "expo.inOut" }, t.t + i * 0.03);
+          });
+          const half = t.t + dur * 0.5;
+          if (ti > 0) tl.to(labels[ti - 1], { opacity: 0, duration: 0.12 }, half - 0.12);
+          tl.to(labels[ti], { opacity: 1, duration: 0.18 }, half);
+        });
+        tl.to([...corners, labels[labels.length - 1]], { opacity: 0, duration: 0.3 }, end - 0.35);
+        tl.set({}, {}, end);
+        window.__timelines["t2-label-brackets"] = tl;
+      })();
+    </script>
+  </body>
+</html>

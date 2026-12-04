@@ -1,0 +1,65 @@
+<!doctype html>
+<!--
+  Creator Kit · tier2 · label.highlighter
+  A paper note card beside the speaker. The line writes on with a short fade-up,
+  holds still, then one yellow highlighter stroke draws left to right behind the
+  key phrase, starting on the spoken word. One highlight per card, no icons.
+  Slots: source (text, max 32), before (text), key (text, max 28), after (text);
+  the note reads before + key + after (max ~110 chars total).
+  Timing: data-highlight-at = seconds into the card when the key phrase is spoken.
+  Side: data-side="right" (default) or "left"; keep it clear of the face.
+-->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../../tokens.css" />
+    <style>
+      html, body { margin: 0; background: transparent; }
+      #t2-label-highlighter { position: absolute; inset: 0; width: 1920px; height: 1080px; background: transparent; -webkit-font-smoothing: antialiased; }
+      #t2-label-highlighter .card {
+        position: absolute; top: 210px; right: var(--safe-x); width: 640px; box-sizing: border-box;
+        padding: 44px 50px 48px; background: var(--paper); color: var(--ink); border-radius: 6px;
+        box-shadow: 0 24px 60px var(--shadow), 0 2px 0 rgba(0,0,0,.04);
+        background-image: radial-gradient(rgba(0,0,0,.035) 1px, transparent 1.2px); background-size: 7px 7px;
+        transform: rotate(-1deg);
+      }
+      #t2-label-highlighter[data-side="left"] .card { right: auto; left: var(--safe-x); transform: rotate(1deg); }
+      #t2-label-highlighter .source { font-family: var(--font-body); font-weight: 600; font-size: var(--size-label); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 22px; }
+      #t2-label-highlighter .note { font-family: var(--font-serif); font-weight: 700; font-size: 50px; line-height: 1.22; }
+      #t2-label-highlighter .key { position: relative; white-space: nowrap; }
+      #t2-label-highlighter .key svg { position: absolute; left: -10px; top: 6%; width: calc(100% + 20px); height: 92%; z-index: 0; overflow: visible; }
+      #t2-label-highlighter .key .k { position: relative; z-index: 1; }
+      #t2-label-highlighter .stroke { fill: none; stroke: var(--highlight); stroke-width: 100; stroke-linecap: butt; }
+    </style>
+  </head>
+  <body>
+    <div id="t2-label-highlighter" data-composition-id="t2-label-highlighter" data-start="0" data-duration="7" data-width="1920" data-height="1080"
+      data-side="right" data-highlight-at="1.6">
+      <div class="card">
+        <div class="source" data-slot="source">Note · Lesson 3</div>
+        <div class="note"><span data-slot="before">The model is only as good as the </span><span class="key"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="stroke" d="M0,54 C30,49 62,58 100,50" pathLength="1" /></svg><span class="k" data-slot="key">context you give it</span></span><span data-slot="after">.</span></div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script>
+      window.__timelines = window.__timelines || {};
+      (function () {
+        const root = document.getElementById("t2-label-highlighter");
+        const at = Number(root.dataset.highlightAt || 1.6);
+        const end = Number(root.dataset.duration);
+        const fromX = root.dataset.side === "left" ? -30 : 30;
+        const stroke = root.querySelector(".stroke");
+        gsap.set(stroke, { strokeDasharray: "1 2", strokeDashoffset: 1 });
+        const tl = gsap.timeline({ paused: true });
+        tl.from(root.querySelector(".card"), { autoAlpha: 0, x: fromX, duration: 0.5, ease: "power3.out" }, 0)
+          .from(root.querySelector(".source"), { autoAlpha: 0, y: 8, duration: 0.3, ease: "power2.out" }, 0.2)
+          .from(root.querySelector(".note"), { autoAlpha: 0, y: 14, duration: 0.38, ease: "power2.out" }, 0.3)
+          .to(stroke, { strokeDashoffset: 0, duration: 0.5, ease: "power1.inOut" }, Math.max(0.8, at))
+          .to(root.querySelector(".card"), { autoAlpha: 0, x: fromX * 0.6, duration: 0.35, ease: "power2.in" }, end - 0.4)
+          .set({}, {}, end);
+        window.__timelines["t2-label-highlighter"] = tl;
+      })();
+    </script>
+  </body>
+</html>

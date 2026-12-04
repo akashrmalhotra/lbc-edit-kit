@@ -1,0 +1,74 @@
+<!doctype html>
+<!--
+  Creator Kit · custom · caption.bilingual
+  Two-line captions: the spoken line on top with the current word highlighted,
+  its translation underneath at ~70% size, fading up a beat later so the eye
+  reads the top line first. Pairs cut in on the first word (no long fades) and
+  clear during silences over 1 s. Poppins covers Latin and Devanagari.
+  Slots: pairs (list of {t, end, words:[{t,w}], tr} in data-pairs; times in seconds
+  on the edited timeline; tr = approved translation of that phrase).
+  Ask for the target language and an approved translation; never machine-guess names.
+-->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../../tokens.css" />
+    <style>
+      html, body { margin: 0; background: transparent; }
+      #caption-bilingual { position: absolute; inset: 0; width: 1920px; height: 1080px; background: transparent; font-family: var(--font-round); -webkit-font-smoothing: antialiased; }
+      #caption-bilingual .pair {
+        position: absolute; left: 50%; bottom: 70px; transform: translateX(-50%);
+        max-width: 1500px; padding: 18px 36px 20px; border-radius: 16px;
+        background: var(--panel); text-align: center; opacity: 0;
+      }
+      #caption-bilingual .orig { font-weight: 700; font-size: 46px; line-height: 1.25; color: var(--on-dark); }
+      #caption-bilingual .orig .w.on { color: var(--pop); }
+      #caption-bilingual .tr { margin-top: 6px; font-weight: 500; font-size: 33px; line-height: 1.3; color: var(--on-dark-soft); opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="caption-bilingual" data-composition-id="caption-bilingual" data-start="0" data-duration="5" data-width="1920" data-height="1080"
+      data-slot="pairs"
+      data-pairs='[{"t":0.2,"end":2.0,"words":[{"t":0.2,"w":"Context"},{"t":0.6,"w":"beats"},{"t":0.9,"w":"a"},{"t":1.0,"w":"bigger"},{"t":1.4,"w":"model."}],"tr":"बड़े मॉडल से ज़्यादा ज़रूरी है संदर्भ।"},{"t":2.4,"end":4.6,"words":[{"t":2.4,"w":"Give"},{"t":2.7,"w":"it"},{"t":2.85,"w":"the"},{"t":3.0,"w":"right"},{"t":3.4,"w":"examples."}],"tr":"उसे सही उदाहरण दीजिए।"}]'>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script>
+      window.__timelines = window.__timelines || {};
+      (function () {
+        const root = document.getElementById("caption-bilingual");
+        const pairs = JSON.parse(root.dataset.pairs);
+        const end = Number(root.dataset.duration);
+        const GAP = 2 / 30;
+        const tl = gsap.timeline({ paused: true });
+        pairs.forEach((p, i) => {
+          const el = document.createElement("div");
+          el.className = "pair";
+          el.innerHTML = '<div class="orig"></div><div class="tr"></div>';
+          const orig = el.querySelector(".orig");
+          p.words.forEach((w, wi) => {
+            const s = document.createElement("span");
+            s.className = "w"; s.innerHTML = w.w;
+            orig.appendChild(s);
+            if (wi < p.words.length - 1) orig.appendChild(document.createTextNode(" "));
+          });
+          el.querySelector(".tr").textContent = p.tr;
+          root.appendChild(el);
+
+          const nextT = pairs[i + 1] ? pairs[i + 1].t : end;
+          const off = Math.min(p.end ?? nextT, nextT - GAP, end);
+          tl.set(el, { opacity: 1 }, p.t).set(el, { opacity: 0 }, off);
+          tl.to(el.querySelector(".tr"), { opacity: 1, duration: 0.15, ease: "power1.out" }, p.t + 0.18);
+          tl.set(el.querySelector(".tr"), { opacity: 0 }, off);
+          const spans = orig.querySelectorAll(".w");
+          p.words.forEach((w, wi) => {
+            const stop = p.words[wi + 1] ? p.words[wi + 1].t : off;
+            tl.set(spans[wi], { attr: { class: "w on" } }, w.t).set(spans[wi], { attr: { class: "w" } }, stop);
+          });
+        });
+        tl.set({}, {}, end);
+        window.__timelines["caption-bilingual"] = tl;
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<!--
+  Creator Kit · tier1 · quote.redpen
+  Fact-check takeover: a typed archive document is placed on the desk (slight
+  rotation), the camera pushes in slowly, and the red pen acts only on the spoken
+  claim: circle it, strike it, write the correction beside it, add a margin note.
+  Use real, cited sources only; never invent a quote, number, or date.
+  Slots: source (text, max 40), before (text), claim (text, max 24: the wrong part),
+  after (text), correction (text, max 20), note (text, max 28).
+  Timing (seconds into the card): data-circle-at, data-strike-at, data-correct-at.
+-->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../../tokens.css" />
+    <style>
+      html, body { margin: 0; background: #2a2622; }
+      #t1-quote-redpen { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: radial-gradient(120% 90% at 50% 40%, #3a342d 0%, #1e1b18 100%); -webkit-font-smoothing: antialiased; }
+      #t1-quote-redpen .cam { position: absolute; inset: 0; transform-origin: 50% 48%; }
+      #t1-quote-redpen .doc {
+        position: absolute; left: 50%; top: 50%; width: 1240px; box-sizing: border-box; padding: 80px 96px 96px;
+        transform: translate(-50%, -50%) rotate(-1.6deg);
+        background: var(--archive); color: var(--ink);
+        background-image: linear-gradient(90deg, transparent 49.6%, rgba(0,0,0,.05) 50%, transparent 50.4%), radial-gradient(rgba(80,60,30,.06) 1px, transparent 1.4px);
+        background-size: 100% 100%, 6px 6px;
+        box-shadow: 0 40px 90px rgba(0,0,0,.55), inset 0 0 80px rgba(120,90,40,.18);
+      }
+      #t1-quote-redpen .source { font-family: var(--font-mono); font-size: 24px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); border-bottom: 2px solid rgba(0,0,0,.18); padding-bottom: 18px; margin-bottom: 44px; }
+      #t1-quote-redpen .body { font-family: var(--font-mono); font-size: 52px; line-height: 2.4; }
+      #t1-quote-redpen .claim { position: relative; display: inline-block; white-space: nowrap; }
+      #t1-quote-redpen .claim svg { position: absolute; overflow: visible; pointer-events: none; }
+      #t1-quote-redpen .claim .ring { left: -20px; }
+      #t1-quote-redpen .claim .strike { left: -10px; }
+      #t1-quote-redpen .pen { fill: none; stroke: var(--warn); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+      #t1-quote-redpen .fix { position: absolute; left: 50%; top: 104%; transform: translateX(-50%) rotate(-3deg); font-family: var(--font-hand); font-weight: 700; font-size: 74px; line-height: 1; color: var(--warn); white-space: nowrap; }
+      #t1-quote-redpen .fix span { display: inline-block; clip-path: inset(-30% 100% -30% 0); }
+      #t1-quote-redpen .note { position: absolute; right: 70px; bottom: 44px; transform: rotate(-3deg); font-family: var(--font-hand); font-weight: 700; font-size: 50px; color: var(--warn); }
+      #t1-quote-redpen .note span { display: inline-block; clip-path: inset(-30% 100% -30% 0); }
+    </style>
+  </head>
+  <body>
+    <div id="t1-quote-redpen" data-composition-id="t1-quote-redpen" data-start="0" data-duration="7" data-width="1920" data-height="1080"
+      data-circle-at="1.4" data-strike-at="2.3" data-correct-at="2.9">
+      <div class="cam">
+        <div class="doc">
+          <div class="source" data-slot="source">Press release · March 2024</div>
+          <div class="body"><span data-slot="before">"Our new model is trained on </span><span class="claim"><svg class="ring"><path class="pen" pathLength="1" /></svg><svg class="strike"><path class="pen" pathLength="1" /></svg><span data-slot="claim">10 trillion</span><span class="fix"><span data-slot="correction">~2 trillion</span></span></span><span data-slot="after"> tokens."</span></div>
+          <div class="note"><span data-slot="note">source: tech report p.4</span></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script>
+      window.__timelines = window.__timelines || {};
+      (function () {
+        const root = document.getElementById("t1-quote-redpen");
+        const end = Number(root.dataset.duration);
+        const circleAt = Number(root.dataset.circleAt), strikeAt = Number(root.dataset.strikeAt), correctAt = Number(root.dataset.correctAt);
+        // Space Mono advances 0.6em per glyph, so the claim's box is known without
+        // measuring layout (deterministic even before fonts finish loading).
+        const claimText = root.querySelector('[data-slot="claim"]').textContent;
+        const W = claimText.length * 0.6 * 52, H = 60;
+        const ringSvg = root.querySelector(".ring"), strikeSvg = root.querySelector(".strike");
+        const rw = W + 40, rh = H + 40;
+        ringSvg.setAttribute("width", rw); ringSvg.setAttribute("height", rh);
+        ringSvg.setAttribute("viewBox", `0 0 ${rw} ${rh}`);
+        ringSvg.style.top = `calc(50% - ${rh / 2 - 4}px)`;
+        const cx = rw / 2, cy = rh / 2, ax = rw / 2 - 4, ay = rh / 2 - 6;
+        ringSvg.firstChild.setAttribute("d", `M${cx + ax * 0.15},${cy - ay} C${cx + ax * 1.36},${cy - ay * 1.02} ${cx + ax * 1.34},${cy + ay * 0.98} ${cx},${cy + ay} C${cx - ax * 1.37},${cy + ay * 1.0} ${cx - ax * 1.33},${cy - ay * 1.05} ${cx + ax * 0.05},${cy - ay * 0.96} C${cx + ax * 0.3},${cy - ay * 0.94} ${cx + ax * 0.5},${cy - ay * 0.86} ${cx + ax * 0.62},${cy - ay * 0.74}`);
+        const sw = W + 20;
+        strikeSvg.setAttribute("width", sw); strikeSvg.setAttribute("height", 16);
+        strikeSvg.setAttribute("viewBox", `0 0 ${sw} 16`);
+        strikeSvg.style.top = "calc(50% - 4px)";
+        strikeSvg.firstChild.setAttribute("d", `M0,10 C${sw * 0.3},5 ${sw * 0.7},12 ${sw},5`);
+        const ring = ringSvg.firstChild, strike = strikeSvg.firstChild;
+        gsap.set([ring, strike], { strokeDasharray: "1 2", strokeDashoffset: 1 });
+        const tl = gsap.timeline({ paused: true });
+        tl.from(root.querySelector(".doc"), { y: 60, rotation: 2.5, autoAlpha: 0, duration: 0.3, ease: "power2.out" }, 0)
+          .fromTo(root.querySelector(".cam"), { scale: 1 }, { scale: 1.035, duration: end, ease: "none" }, 0)
+          .to(ring, { strokeDashoffset: 0, duration: 0.55, ease: "power1.inOut" }, circleAt)
+          .to(strike, { strokeDashoffset: 0, duration: 0.3, ease: "power1.in" }, strikeAt)
+          .to(root.querySelector(".fix span"), { clipPath: "inset(-30% -12% -30% 0)", duration: 0.55, ease: "none" }, correctAt)
+          .to(root.querySelector(".note span"), { clipPath: "inset(-30% -12% -30% 0)", duration: 0.6, ease: "none" }, correctAt + 0.9)
+          .set({}, {}, end);
+        window.__timelines["t1-quote-redpen"] = tl;
+      })();
+    </script>
+  </body>
+</html>

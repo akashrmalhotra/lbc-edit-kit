@@ -1,0 +1,351 @@
+{
+  "$schema": "../registry.schema.json",
+  "id": "creator-kit",
+  "name": "Creator Kit",
+  "number": "04",
+  "status": "draft",
+  "inspiration": "Talking-head technique recipes adapted from OpenMotion's library skills (Apache-2.0): caption styling, bilingual captions, highlighter notes, whiteboard marker, red-pen archive, step-by-step tutorial, before/after, corner frames, push-in type, smooth wipes. Built as working HyperFrames cards for this kit.",
+  "summary": "A mix-and-match toolkit for educational talking-head videos: word-timed captions (clean, pop, marker, bilingual), a highlighter note card, a whiteboard that accumulates ideas, a red-pen fact-check, tutorial step chrome, before/after wipe, pointing brackets, push-in kinetic type, and a section wipe. One shared palette so cards combine in one video; override tokens.css per project.",
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "notes": "16:9 long-form. tier2 and caption cards are transparent overlays; keep them clear of the face."
+  },
+  "palette": {
+    "paper": "#F4F1EA",
+    "ink": "#23232A",
+    "accent": "#2F6BFF",
+    "warn": "#E5484D",
+    "ok": "#18B26B",
+    "highlight": "rgba(255,225,77,.85)",
+    "notes": "One job per color: blue = ideas/active, red = the 'but'/mistake/correction (once per card), green = after/done, yellow = highlight or active caption word only."
+  },
+  "fonts": {
+    "display": "Archivo Black",
+    "body": "Inter",
+    "condensed": "Oswald",
+    "round": "Poppins (Latin + Devanagari)",
+    "serif": "Playfair Display",
+    "hand": "Caveat",
+    "mono": "Space Mono",
+    "notes": "All but Caveat are embedded by the HyperFrames compiler. Hand font only for written-on marks (whiteboard, red pen)."
+  },
+  "motion": "Calm and hand-made. Writes and strokes reveal left to right at speaking pace (0.4-0.9 s); entrances power2/power3 out 0.3-0.5 s; the only overshoots are the pop caption word and the done/tick chips. Push-in type is the one fast card; keep it for openers.",
+  "transitions": "Hard cuts between notes and the speaker; the wipe card for section turns only. No whips or flashes.",
+  "cards": [
+    {
+      "id": "creator-kit.custom.caption.words",
+      "tier": "custom",
+      "purpose": "caption",
+      "file": "cards/custom/caption-words.html",
+      "slots": [
+        {
+          "name": "words",
+          "type": "list",
+          "notes": "[{t, w, k?, br?}] from the retimed transcript; k = key word (marker look), br = new chunk"
+        }
+      ],
+      "duration": {
+        "min": 2,
+        "max": 600
+      },
+      "preview": {
+        "mp4": "preview/creator-kit.custom.caption.words.mp4",
+        "poster": "preview/creator-kit.custom.caption.words.png"
+      },
+      "options": [
+        {
+          "attribute": "data-variant",
+          "values": [
+            "clean",
+            "pop",
+            "marker"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "creator-kit.custom.caption.bilingual",
+      "tier": "custom",
+      "purpose": "caption",
+      "file": "cards/custom/caption-bilingual.html",
+      "slots": [
+        {
+          "name": "pairs",
+          "type": "list",
+          "notes": "[{t, end, words:[{t,w}], tr}]; approved translation per phrase, ~42 chars per line"
+        }
+      ],
+      "duration": {
+        "min": 2,
+        "max": 600
+      },
+      "preview": {
+        "mp4": "preview/creator-kit.custom.caption.bilingual.mp4",
+        "poster": "preview/creator-kit.custom.caption.bilingual.png"
+      }
+    },
+    {
+      "id": "creator-kit.t2.label.highlighter",
+      "tier": "tier2",
+      "purpose": "label",
+      "file": "cards/tier2/t2-label-highlighter.html",
+      "slots": [
+        {
+          "name": "source",
+          "type": "text",
+          "maxChars": 32
+        },
+        {
+          "name": "before",
+          "type": "text",
+          "maxChars": 60
+        },
+        {
+          "name": "key",
+          "type": "text",
+          "maxChars": 28
+        },
+        {
+          "name": "after",
+          "type": "text",
+          "maxChars": 30
+        }
+      ],
+      "duration": {
+        "min": 5,
+        "max": 10
+      },
+      "preview": {
+        "mp4": "preview/creator-kit.t2.label.highlighter.mp4",
+        "poster": "preview/creator-kit.t2.label.highlighter.png"
+      }
+    },
+    {
+      "id": "creator-kit.t2.list.steps",
+      "tier": "tier2",
+      "purpose": "list",
+      "file": "cards/tier2/t2-list-steps.html",
+      "slots": [
+        {
+          "name": "steps",
+          "type": "list",
+          "maxItems": 5,
+          "notes": "[{t, label, caption}]; caption max 7 words, key words in <em>"
+        },
+        {
+          "name": "done",
+          "type": "text",
+          "maxChars": 16
+        }
+      ],
+      "duration": {
+        "min": 6,
+        "max": 40
+      },
+      "preview": {
+        "mp4": "preview/creator-kit.t2.list.steps.mp4",
+        "poster": "preview/creator-kit.t2.list.steps.png"
+      }
+    },
+    {
+      "id": "creator-kit.t2.label.brackets",
+      "tier": "tier2",
+      "purpose": "label",
+      "file": "cards/tier2/t2-label-brackets.html",
+      "slots": [
+        {
+          "name": "targets",
+          "type": "list",
+          "maxItems": 6,
+          "notes": "[{t, x, y, w, h, label}] px on 1920x1080; label max 24"
+        }
+      ],
+      "duration": {
+        "min": 3,
+        "max": 20
+      },
+      "preview": {
+        "mp4": "preview/creator-kit.t2.label.brackets.mp4",
+        "poster": "preview/creator-kit.t2.label.brackets.png"
+      }
+    },
+    {
+      "id": "creator-kit.t1.overview.whiteboard",
+      "tier": "tier1",
+      "purpose": "overview",
+      "file": "cards/tier1/t1-overview-whiteboard.html",
+      "slots": [
+        {
+          "name": "title",
+          "type": "text",
+          "maxChars": 40
+        },
+        {
+          "name": "ideas",
+          "type": "list",
+          "maxItems": 6,
+          "notes": "[{t, text, x, y, tone?}] centers in px; tone 'warn' once per board"
+        },
+        {
+          "name": "links",
+          "type": "list",
+          "notes": "[{t, from, to}] only where the speaker links two ideas"
+        }
+      ],
+      "duration": {
+        "min": 6,
+        "max": 25
+      },
+      "preview": {
+        "mp4": "preview/creator-kit.t1.overview.whiteboard.mp4",
+        "poster": "preview/creator-kit.t1.overview.whiteboard.png"
+      }
+    },
+    {
+      "id": "creator-kit.t1.quote.redpen",
+      "tier": "tier1",
+      "purpose": "quote",
+      "file": "cards/tier1/t1-quote-redpen.html",
+      "slots": [
+        {
+          "name": "source",
+          "type": "text",
+          "maxChars": 40
+        },
+        {
+          "name": "before",
+          "type": "text",
+          "maxChars": 60
+        },
+        {
+          "name": "claim",
+          "type": "text",
+          "maxChars": 24
+        },
+        {
+          "name": "after",
+          "type": "text",
+          "maxChars": 30
+        },
+        {
+          "name": "correction",
+          "type": "text",
+          "maxChars": 20
+        },
+        {
+          "name": "note",
+          "type": "text",
+          "maxChars": 28
+        }
+      ],
+      "duration": {
+        "min": 5,
+        "max": 10
+      },
+      "preview": {
+        "mp4": "preview/creator-kit.t1.quote.redpen.mp4",
+        "poster": "preview/creator-kit.t1.quote.redpen.png"
+      }
+    },
+    {
+      "id": "creator-kit.t1.thesis.pushin",
+      "tier": "tier1",
+      "purpose": "thesis",
+      "file": "cards/tier1/t1-thesis-pushin.html",
+      "slots": [
+        {
+          "name": "layers",
+          "type": "list",
+          "maxItems": 6,
+          "notes": "[{t, text}] 2-3 words each, key word in <em>"
+        },
+        {
+          "name": "end",
+          "type": "text",
+          "maxChars": 40
+        }
+      ],
+      "duration": {
+        "min": 5,
+        "max": 12
+      },
+      "preview": {
+        "mp4": "preview/creator-kit.t1.thesis.pushin.mp4",
+        "poster": "preview/creator-kit.t1.thesis.pushin.png"
+      }
+    },
+    {
+      "id": "creator-kit.custom.compare.before-after",
+      "tier": "custom",
+      "purpose": "compare",
+      "file": "cards/custom/compare-before-after.html",
+      "slots": [
+        {
+          "name": "before",
+          "type": "image",
+          "notes": "data-src on .before; same framing as after"
+        },
+        {
+          "name": "after",
+          "type": "image",
+          "notes": "data-src on .after"
+        },
+        {
+          "name": "before-label",
+          "type": "text",
+          "maxChars": 12
+        },
+        {
+          "name": "after-label",
+          "type": "text",
+          "maxChars": 12
+        },
+        {
+          "name": "result",
+          "type": "text",
+          "maxChars": 32
+        }
+      ],
+      "duration": {
+        "min": 4,
+        "max": 8
+      },
+      "preview": {
+        "mp4": "preview/creator-kit.custom.compare.before-after.mp4",
+        "poster": "preview/creator-kit.custom.compare.before-after.png"
+      }
+    },
+    {
+      "id": "creator-kit.custom.transition.wipe",
+      "tier": "custom",
+      "purpose": "transition",
+      "file": "cards/custom/transition-wipe.html",
+      "slots": [
+        {
+          "name": "title",
+          "type": "text",
+          "maxChars": 24
+        }
+      ],
+      "duration": {
+        "min": 1.2,
+        "max": 2.4
+      },
+      "preview": {
+        "mp4": "preview/creator-kit.custom.transition.wipe.mp4",
+        "poster": "preview/creator-kit.custom.transition.wipe.png"
+      },
+      "options": [
+        {
+          "attribute": "data-direction",
+          "values": [
+            "right",
+            "left",
+            "up"
+          ]
+        }
+      ]
+    }
+  ]
+}

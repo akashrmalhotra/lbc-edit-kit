@@ -1,0 +1,75 @@
+<!doctype html>
+<!--
+  Creator Kit · tier1 · thesis.pushin
+  Kinetic one-liner as one continuous camera push: each 2-3 word layer grows from
+  ~60% to 100%, then rushes past the camera (to ~700% with blur) while the next
+  layer is already emerging behind it, so there is never an empty frame. One key
+  word per layer can take the warn color. Ends on a held line at normal scale.
+  Best as a section opener or a short thesis (6-12 s); too fast for dense teaching.
+  Slots: layers (list of {t, text} in data-layers; wrap the key word in <em>;
+  2-3 words each), end (text, max 40).
+-->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../../tokens.css" />
+    <style>
+      html, body { margin: 0; background: var(--paper); }
+      #t1-thesis-pushin { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: var(--paper); color: var(--ink); -webkit-font-smoothing: antialiased; }
+      #t1-thesis-pushin .mark { position: absolute; width: 40px; height: 40px; border: 0 solid var(--ink-soft); }
+      #t1-thesis-pushin .m1 { left: 60px; top: 60px; border-top-width: 2px; border-left-width: 2px; }
+      #t1-thesis-pushin .m2 { right: 60px; top: 60px; border-top-width: 2px; border-right-width: 2px; }
+      #t1-thesis-pushin .m3 { left: 60px; bottom: 60px; border-bottom-width: 2px; border-left-width: 2px; }
+      #t1-thesis-pushin .m4 { right: 60px; bottom: 60px; border-bottom-width: 2px; border-right-width: 2px; }
+      #t1-thesis-pushin .guide { position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--grid); }
+      #t1-thesis-pushin .layer, #t1-thesis-pushin .end {
+        position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); white-space: nowrap;
+        font-family: var(--font-display); font-size: var(--size-display); line-height: 1; text-transform: uppercase; letter-spacing: -0.01em; opacity: 0;
+      }
+      #t1-thesis-pushin .layer em { font-style: normal; color: var(--warn); }
+      #t1-thesis-pushin .end { font-family: var(--font-body); font-weight: 800; font-size: 72px; text-transform: none; letter-spacing: -0.02em; }
+      #t1-thesis-pushin .slash { position: absolute; top: 50%; height: 14px; width: 220px; background: var(--pop); transform: rotate(-24deg); opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="t1-thesis-pushin" data-composition-id="t1-thesis-pushin" data-start="0" data-duration="7" data-width="1920" data-height="1080"
+      data-slot="layers"
+      data-layers='[{"t":0.2,"text":"Stop"},{"t":1.4,"text":"tuning the"},{"t":2.6,"text":"<em>model</em>"},{"t":3.8,"text":"fix the <em>context</em>"}]'>
+      <div class="mark m1"></div><div class="mark m2"></div><div class="mark m3"></div><div class="mark m4"></div>
+      <div class="guide"></div>
+      <div class="end" data-slot="end">Better input, better output.</div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script>
+      window.__timelines = window.__timelines || {};
+      (function () {
+        const root = document.getElementById("t1-thesis-pushin");
+        const layers = JSON.parse(root.dataset.layers);
+        const end = Number(root.dataset.duration);
+        const GROW = 0.9, RUSH = 0.45, OVERLAP = 0.2;
+        const tl = gsap.timeline({ paused: true });
+        layers.forEach((l, i) => {
+          const el = document.createElement("div");
+          el.className = "layer"; el.innerHTML = l.text;
+          root.appendChild(el);
+          const next = layers[i + 1] ? layers[i + 1].t : end - 1.6;
+          const rushAt = Math.max(l.t + GROW, next - RUSH + OVERLAP);
+          gsap.set(el, { xPercent: -50, yPercent: -50, left: "50%", top: "50%", x: 0, y: 0 });
+          tl.fromTo(el, { scale: 0.6, opacity: 0, filter: "blur(0px)" }, { scale: 1, opacity: 1, duration: GROW, ease: "power2.out", immediateRender: false }, l.t)
+            .to(el, { scale: 7, opacity: 0, filter: "blur(10px)", duration: RUSH, ease: "power2.in" }, rushAt);
+          const s = document.createElement("div");
+          s.className = "slash"; root.appendChild(s);
+          const fromLeft = i % 2 === 0;
+          tl.fromTo(s, { x: fromLeft ? -300 : 2000, opacity: 1 }, { x: fromLeft ? 2000 : -300, duration: 0.3, ease: "none", immediateRender: false }, rushAt + 0.05)
+            .set(s, { opacity: 0 }, rushAt + 0.36);
+        });
+        const endEl = root.querySelector(".end");
+        gsap.set(endEl, { xPercent: -50, yPercent: -50, left: "50%", top: "50%", x: 0, y: 0 });
+        tl.fromTo(endEl, { scale: 0.85, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.8, ease: "power3.out", immediateRender: false }, end - 1.6 + 0.1)
+          .set({}, {}, end);
+        window.__timelines["t1-thesis-pushin"] = tl;
+      })();
+    </script>
+  </body>
+</html>

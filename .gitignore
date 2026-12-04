@@ -48,3 +48,9 @@ Thumbs.db
 # The effects skill preview sheet (Left Brain Coder footage).
 !.claude/skills/effects/assets/
 !.agents/skills/effects/assets/
+
+# render temp files (system drive is low on space)
+.render-tmp/
+
+# Local tool caches (vision venv for recreate-reference)
+.cache/
