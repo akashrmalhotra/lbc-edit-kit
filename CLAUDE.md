@@ -21,6 +21,7 @@ For one stage, load the matching local skill:
 | Need | Skill |
 | --- | --- |
 | Reels, Shorts, and short advertisements | `short-form-edit` |
+| Reel cover image (every finished reel gets one) | `reel-cover` |
 | Motion-design showreels and brand reels cut to music | `motion-showreel` |
 | New motion-graphics video from a brief | `make-a-video` |
 | Website-inspired compositions | `website-to-hyperframes` |

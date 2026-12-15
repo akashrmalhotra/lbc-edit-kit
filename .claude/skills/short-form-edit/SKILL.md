@@ -347,3 +347,7 @@ Return a playable final MP4, its absolute path, and the skill path. Keep the
 composition, assets, source and retimed transcripts, EDL, shot/event plan, audio
 stems, reference analysis, and QA evidence in the project. Clearly identify the
 final version. Never label a draft final or claim guaranteed viral performance.
+
+Every reel also gets a 9:16 cover. When the reel is delivered, ask Akash whether
+to make its cover now, and suggest the kicker, big word and photo. On yes, run
+the `reel-cover` skill and return the cover's absolute path with the MP4.

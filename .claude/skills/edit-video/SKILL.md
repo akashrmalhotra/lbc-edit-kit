@@ -75,4 +75,6 @@ repeating"), then a tight card-style reel ("script and color still not right").
 
 Deliver the final MP4 path, edit decisions, retimed transcript, composition,
 and `VERIFY.md` describing what was checked and any remaining limitations.
+For a reel, then ask Akash whether to make its cover now with the `reel-cover`
+skill, and suggest the kicker, big word and photo.
 An automated detector proposes edits; editorial judgment remains necessary.
